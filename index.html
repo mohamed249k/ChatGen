@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fake chat · واقعي PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="phone-frame">
+        <!-- Dynamic Island / شريط الحالة المتطور -->
+        <div class="dynamic-island">
+            <div class="island-left">
+                <span class="time" id="liveTime">09:41</span>
+            </div>
+            <div class="island-center">
+                <span class="camera-dot"></span>
+            </div>
+            <div class="island-right">
+                <span>📶</span>
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- هيدر متطور مع تأثيرات -->
+        <div class="chat-header" id="chatHeader">
+            <div class="header-left">
+                <button class="back-btn">←</button>
+                <div class="avatar-container">
+                    <div class="avatar-ring">
+                        <div class="avatar" id="avatarPreview">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23333'/%3E%3Ctext x='24' y='32' font-size='24' text-anchor='middle' fill='%23fff' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E" alt="avatar" id="profileImg">
+                        </div>
+                    </div>
+                    <span class="online-badge"></span>
+                </div>
+                <div class="header-info">
+                    <div class="name-row">
+                        <input type="text" id="contactName" class="name-input" value="أحمد محمد" maxlength="30">
+                        <span class="verified-badge" title="حساب موثق">✓</span>
+                    </div>
+                    <div class="status-row" id="statusRow">
+                        <span class="status" id="statusText">متصل الآن</span>
+                        <span class="last-seen">آخر ظهور منذ دقيقة</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <label for="avatarUpload" class="icon-btn" title="تغيير الصورة">📷</label>
+                <input type="file" id="avatarUpload" accept="image/*" hidden>
+                <button class="icon-btn" id="typingToggle" title="مؤشر الكتابة">✏️</button>
+                <button class="icon-btn" id="voiceCall">📞</button>
+                <button class="icon-btn" id="videoCall">📹</button>
+            </div>
+        </div>
+
+        <!-- شريط الإجراءات السريعة -->
+        <div class="quick-actions-bar">
+            <button class="quick-action" id="muteChat">🔇 كتم</button>
+            <button class="quick-action" id="searchChat">🔍 بحث</button>
+            <button class="quick-action" id="pinChat">📌 تثبيت</button>
+            <button class="quick-action" id="clearChat">🗑️ مسح</button>
+        </div>
+
+        <!-- شريط الثيم والوضع الليلي المتقدم -->
+        <div class="theme-bar">
+            <div class="theme-selector">
+                <select id="themeSelect" class="theme-select">
+                    <option value="whatsapp">واتساب</option>
+                    <option value="messenger">مسنجر</option>
+                    <option value="telegram">تيليجرام</option>
+                    <option value="imessage">iMessage</option>
+                    <option value="snapchat">سناب شات</option>
+                    <option value="instagram">انستغرام</option>
+                </select>
+            </div>
+            <div class="theme-controls">
+                <button id="darkToggle" class="icon-btn-small" title="الوضع الليلي">🌙</button>
+                <button id="themeRandom" class="icon-btn-small" title="ثيم عشوائي">🎲</button>
+            </div>
+        </div>
+
+        <!-- منطقة المحادثة مع تأثيرات -->
+        <div class="chat-container" id="chatContainer">
+            <!-- الرسائل ستظهر هنا ديناميكياً -->
+        </div>
+
+        <!-- مؤشر الكتابة المتطور -->
+        <div class="typing-indicator-wrapper" id="typingWrapper">
+            <div class="typing-container">
+                <div class="typing-avatar">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23333'/%3E%3C/svg%3E" alt="typing">
+                </div>
+                <div class="typing-content">
+                    <div class="typing-bubble">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <span class="typing-name">أحمد يكتب...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة كتابة الرسائل المتطورة -->
+        <div class="composer-panel" id="composerPanel">
+            <div class="composer-tools">
+                <button class="tool-btn" id="attachBtn">📎</button>
+                <button class="tool-btn" id="emojiBtn">😊</button>
+                <button class="tool-btn" id="cameraBtn">📷</button>
+                <button class="tool-btn" id="micBtn">🎤</button>
+            </div>
+            
+            <div class="input-wrapper">
+                <input type="text" id="messageInput" placeholder="اكتب رسالة..." autocomplete="off">
+                <div class="input-options">
+                    <select id="senderSelect" class="sender-select">
+                        <option value="me">أنا</option>
+                        <option value="other">أحمد</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="composer-footer">
+                <div class="state-panel">
+                    <span class="state-label">حالة الرسالة:</span>
+                    <div class="state-buttons">
+                        <button class="state-btn" data-state="sent">✓</button>
+                        <button class="state-btn" data-state="delivered">✓✓</button>
+                        <button class="state-btn active" data-state="read">✓✓ مقروء</button>
+                    </div>
+                    <select id="msgStateSelect" hidden>
+                        <option value="sent">✓</option>
+                        <option value="delivered">✓✓</option>
+                        <option value="read" selected>✓✓</option>
+                    </select>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="addMsgBtn" class="send-btn">إرسال</button>
+                    <button id="exportBtn" class="export-btn">📸</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة الإيموجي (مخفية افتراضياً) -->
+        <div class="emoji-panel" id="emojiPanel">
+            <div class="emoji-categories">
+                <button class="emoji-cat active">😊</button>
+                <button class="emoji-cat">❤️</button>
+                <button class="emoji-cat">👍</button>
+                <button class="emoji-cat">🎉</button>
+                <button class="emoji-cat">🔥</button>
+            </div>
+            <div class="emoji-grid">
+                <span class="emoji-item">😊</span>
+                <span class="emoji-item">😂</span>
+                <span class="emoji-item">😍</span>
+                <span class="emoji-item">😎</span>
+                <span class="emoji-item">😢</span>
+                <span class="emoji-item">😡</span>
+                <span class="emoji-item">👍</span>
+                <span class="emoji-item">👎</span>
+                <span class="emoji-item">❤️</span>
+                <span class="emoji-item">🔥</span>
+                <span class="emoji-item">✨</span>
+                <span class="emoji-item">⭐</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
